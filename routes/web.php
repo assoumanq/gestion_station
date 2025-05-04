@@ -6,7 +6,11 @@ use Livewire\Volt\Volt;
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
-
+Route::middleware(['web', 'tenancy'])->group(function () {
+    Route::get('/',function () {
+        return 'Bienvenue sur le tenant: ' .tenant('id');
+    })
+})
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
