@@ -2,19 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
+use App\Http\Controllers\RoleController ;
+use App\Http\Controllers\UserController ;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
-Route::middleware(['web', 'tenancy'])->group(function () {
-    Route::get('/',function () {
-        return 'Bienvenue sur le tenant: ' .tenant('id');
-    })
-})
+
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
-
+    Route ::resource('roles', RoleController ::class) ;
+    Route ::resource('users', UserController ::class) ;    
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
 
@@ -22,5 +21,10 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
 });
+
+
+
+
+
 
 require __DIR__.'/auth.php';
