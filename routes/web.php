@@ -6,7 +6,7 @@ use App\Http\Controllers\RoleController ;
 use App\Http\Controllers\UserController ;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/login');
 })->name('home');
 
 Route::view('dashboard', 'dashboard')
