@@ -2,33 +2,40 @@
 
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
+
 use App\Http\Controllers\RoleController ;
 use App\Http\Controllers\UserController ;
 use App\Livewire\FactureClientComponent ;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
-
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
-    Route ::resource('roles', RoleController ::class) ;
-    Route ::resource('users', UserController ::class) ;    
-Route::middleware(['auth'])->group(function () {
-    Route::redirect('settings', 'settings/profile');
-
-    Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
-    Volt::route('settings/password', 'settings.password')->name('settings.password');
-    Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-});
 
 
+foreach (config('tenancy.central_domains') as $domain) {
+    Route::domain($domain)->group(function () {
 
+        Route::get('/', function () {
+            return redirect('/login');
+        })->name('home');
+
+        Route::view('dashboard', 'dashboard')
+            ->middleware(['auth', 'verified'])
+            ->name('dashboard');
+        Route::resource('roles', RoleController::class);
+        Route::resource('users', UserController::class);
+        Route::middleware(['auth'])->group(function () {
+            Route::redirect('settings', 'settings/profile');
+
+            Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+            Volt::route('settings/password', 'settings.password')->name('settings.password');
+            Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+        });
+    });
+}
 
 
 Route::get('/factures/create', FactureClientComponent::class) ;
 Route::get('/factures/{id}', FactureClientComponent::class) ;
 
 
-require __DIR__.'/auth.php';
+
+require __DIR__ . '/auth.php';
+
