@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 use App\Http\Controllers\RoleController ;
 use App\Http\Controllers\UserController ;
+use App\Livewire\FactureClientComponent ;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,6 +26,9 @@ Route::middleware(['auth'])->group(function () {
 
 
 
+
+Route::get('/factures/create', FactureClientComponent::class) ;
+Route::get('/factures/{id}', FactureClientComponent::class) ;
 
 
 require __DIR__.'/auth.php';
