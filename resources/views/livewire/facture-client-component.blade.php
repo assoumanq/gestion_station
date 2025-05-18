@@ -15,9 +15,12 @@
     <div class="border p-2 my-1">
     
     <p><strong>Numéro : {{ $numero_facture }}</strong></p>
-    <label><strong>Date Facture </strong>
-    <input type= "date" wire:model="date_facture" class="border rounded w-full mb-1"></label>
-
+    <label><strong>Date Facture </strong></label>
+    @if($facture)
+    <p>{{\Carbon\Carbon::parse($date_facture)->format('d/m/Y')}}</p>
+    @else
+    <input type= "date" wire:model="date_facture" class="border rounded w-full mb-1">
+    @endif
 </div>
     @if( !$facture)
     <div class="my-4">
@@ -25,7 +28,7 @@
         @foreach($lignes as $index => $ligne)
             <div class="border p-2 my-1">
                 <p>{{ $ligne['description'] }} - {{ $ligne['quantite'] }} x {{ $ligne['prix_unitaire'] }} €</p>
-                <button type="button" wire :click="removeLigne({{ $index }})" class="text-red-500 text-sm">Supprimer</button>
+                <button type="button" wire:click="removeLigne({{ $index }})" class="text-red-500 text-sm">Supprimer</button>
             </div>
         @endforeach
 

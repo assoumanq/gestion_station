@@ -6,6 +6,8 @@ use Livewire\Volt\Volt;
 use App\Http\Controllers\RoleController ;
 use App\Http\Controllers\UserController ;
 use App\Livewire\FactureClientComponent ;
+use App\Livewire\FactureFournisseurComponent ;
+use App\Livewire\CommandeFournisseurComponent ;
 
 
 
@@ -34,6 +36,10 @@ foreach (config('tenancy.central_domains') as $domain) {
 
 Route::get('/factures/create', FactureClientComponent::class) ;
 Route::get('/factures/{id}', FactureClientComponent::class) ;
+Route::get('/factures-fournisseur/create', FactureFournisseurComponent::class) ;
+Route::get('/factures-fournisseur/{id}', FactureFournisseurComponent::class)->name('factures-fournisseurs.show');
+Route::get('/commandes-fournisseur/create', CommandeFournisseurComponent::class) ;
+Route::get('/commandes-fournisseurs/{id}', CommandeFournisseurComponent::class) ;
 
 
 

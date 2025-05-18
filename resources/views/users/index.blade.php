@@ -8,8 +8,8 @@
         <div class="p-4 text-sm text-green-700 bg-green-100 rounded-lg dark:bg green-800 dark:text-green-200">{{ session('success') }}</div>
         @endif
 
-        <flux:modal.trigger name="edit-profile">
-            <flux:button>Edit profile</flux:button>
+        <flux:modal.trigger name="ajouter utilisateur">
+            <flux:button><a href= "{{ route('users.create') }}"  class="btn btn-success  mb-3">Ajouter Utilisateur</a></flux:button>
         </flux:modal.trigger>
 
         <flux:modal name="edit-profile" class="md:w-96">
@@ -42,14 +42,17 @@
                                 <input type="checkbox" class="checkbox" />
                             </label>
                         </th>
-                        <th>Name</th>
-                        <th>Job</th>
-                        <th>Favorite Color</th>
+                        <th>S#</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
                         <th></th>
                     </tr>
                 </thead>
                 <tbody>
                     <!-- row 1 -->
+                     @foreach($users as $index =>$user)
                     <tr>
                         <th>
                             <label>
@@ -66,7 +69,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="font-bold">Hart Hagerty</div>
+                                    <div class="font-bold"> {{$user->name}} </div>
                                     <div class="text-sm opacity-50">United States</div>
                                 </div>
                             </div>
