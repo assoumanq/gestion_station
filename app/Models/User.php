@@ -22,6 +22,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'isActive', //1= actif ; 0=Inactif
         'password',
     ];
 

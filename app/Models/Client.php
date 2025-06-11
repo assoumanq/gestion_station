@@ -6,10 +6,25 @@ use Illuminate\Database\Eloquent\Model;
 
 class Client extends Model
 {
-        protected $fillable=['nom','prenom','email','telephone','adresse'];
+    protected $fillable = [
+        'civilite', 'nom', 'prenom', 'email', 'telephone',
+        'adresse', 'ville', 'code_postal', 'pays',
+        'date_naissance', 'email_verified_at', 'actif', 'created_by'
+    ];
 
-public function factures()
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'date_naissance' => 'date',
+        'actif' => 'boolean',
+    ];
+
+    public function factures()
     {
-        return $this->hasMany(FactureClient::class) ;
+        return $this->hasMany(FactureClient::class);
+    }
+
+    public function getNomCompletAttribute()
+    {
+        return ucfirst($this->prenom) . ' ' . strtoupper($this->nom);
     }
 }
