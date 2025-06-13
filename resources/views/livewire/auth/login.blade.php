@@ -107,20 +107,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
             @endif
         </div>
 
-        <!-- Comany select -->
-        <div class="relative">
-            <flux:select
-                :label="__('Entity')"
 
-
-                autocomplete="current-password"
-                :placeholder="__('Selectionner la societe')">
-
-
-            </flux:select>
-
-
-        </div>
 
         <!-- Remember Me -->
         <flux:checkbox wire:model="remember" :label="__('Remember me')" />
