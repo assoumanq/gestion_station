@@ -1,6 +1,4 @@
-@extends('layouts.app')
-
-@section('content')
+@<x-layouts.app :title="__('Roles')">
 <div class= "container">
     <h1>Créer un nouveau Rôle</h1>
 
@@ -30,4 +28,4 @@
         <button type="submit" class="btn btn-primary">Créer le Rôle</button>
     </form>
 </div>
-@endsection
+</x-layouts.app>

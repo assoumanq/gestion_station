@@ -2,14 +2,14 @@
     <div class="space-y-4">
         <div class="flex items-center justify-between">
             <h1 class="text-xl font-semibold">Liste des roles</h1>
-            <a href="{{ route('roles.create') }} " class="btn btn-success mb-3 "><flux-button icon="plus" color="success">Ajouter un utilisateur</flux-button></a>
+            <a href="{{ route('roles.create') }} " class="btn btn-success mb-3 "><flux-button icon="plus" color="success">Ajouter un role</flux-button></a>
         </div>
         @if(session('success'))
         <div class="p-4 text-sm text-green-700 bg-green-100 rounded-lg dark:bg green-800 dark:text-green-200">{{ session('success') }}</div>
         @endif
 
-        <flux:modal.trigger name="ajouter utilisateur">
-            <flux:button><a href="#" class="btn btn-success  mb-3">Ajouter Utilisateur</a></flux:button>
+        <flux:modal.trigger name="ajouter role">
+            <flux:button><a href="#" class="btn btn-success  mb-3">Ajouter Role</a></flux:button>
         </flux:modal.trigger>
 
         <flux:modal name="edit-profile" class="md:w-96">

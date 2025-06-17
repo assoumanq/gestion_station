@@ -1,4 +1,44 @@
+
+
 <div>
+
+<div class= "mt-6 border-t pt-4 ">
+    @if(!$formVisible && !$facture)
+<button wire:click="afficherFormulaire" class="bg-blue-500 text-white px-2 py-1 rounded">Nouvelle Facture</button>
+@endif 
+@if(!$formVisible)
+    <h3 class= "font-semibold text-lg mb-2">Liste des Factures</h3>
+    
+    <table class= "w-full table-auto border">
+        <thead>
+            <tr class= "bg-gray-100 ">
+                <th class= "px-2 py-1 border ">#</th>
+                <th class= "px-2 py-1 border ">Client</th>
+                <th class= "px-2 py-1 border ">Date</th>
+                <th class= "px-2 py-1 border ">Montant TTC</th>
+                <th class= "px-2 py-1 border ">Statut</th>
+                <th class= "px-2 py-1 border ">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            @foreach($factures as $f)
+                <tr>
+                    <td class= "px-2 py-1 border ">{{ $f->numero }}</td>
+                    <td class= "px-2 py-1 border ">{{ $f->client->nom }} {{ $f->client->prenom }}</td>
+                    <td class= "px-2 py-1 border ">{{ \Carbon\Carbon ::parse($f->date_facture)->format('d/m/Y') }}</td>
+                    <td class= "px-2 py-1 border ">{{ $f->montant_ttc }} FCFA</td>
+                    <td class= "px-2 py-1 border ">{{ $f->statut }}</td>
+                    <td class= "px-2 py-1 border">
+                        <a href= "{{ url('/factures/' . $f->id) }} " class="text-blue-600 hover:underline">Voir</a>
+                        <button wire:click="supprimerFacture({{$f->id}})" class="text-red-600 hover:underline">Supprimer</button>
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+@else
     <h2 class="font-semibold">@if($facture) Détail de la Facture @else Nouvelle Facture @endif</h2>
     <form wire:submit.prevent="{{ $facture ? 'effectuerPaiement' : 'enregistrerFacture'}}">
 
@@ -93,7 +133,7 @@
         </div>
         @endif
     </form>
-
+    @endif
     @if (session()->has('message'))
     <div class="text-green-600 mt-4">{{ session('message') }}</div>
     @endif
@@ -102,3 +142,4 @@
     @endif
 
 </div>
+

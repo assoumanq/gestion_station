@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class FactureClient extends Model
 {
-    Use HasFactory ;
+    use HasFactory ;
     protected $table='factures_clients';
 
     Protected $fillable = [

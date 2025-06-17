@@ -4,7 +4,7 @@
         <input
             type="text"
             wire:model.debounce.500ms="search"
-            placeholder="Rechercher un utilisateur..."
+            placeholder="Rechercher un role..."
             class="input input-bordered w-full md:w-1/3" />
 
         <div class="flex items-center gap-2">
@@ -24,7 +24,7 @@
             <thead class="bg-base-200">
                 <tr>
                     <th>#</th>
-                    <th>Utilisateur</th>
+                    <th>Nom</th>
 
                     <th class="text-center">Actions</th>
                 </tr>

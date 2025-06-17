@@ -63,7 +63,7 @@
                         <!-- Rôle -->
                         <td>
                             <span class="badge badge-outline badge-primary text-xs">
-                                {{ ucfirst($user->role ?? 'N/A') }}
+                                {{ ucfirst($user->getRoleNames()->first()) }}
                             </span>
                         </td>
 

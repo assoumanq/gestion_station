@@ -24,7 +24,7 @@ foreach (config('tenancy.central_domains') as $domain) {
             ->name('dashboard');
         Route::resource('roles', RoleController::class);
         Route::resource('users', UserController::class);
-        Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
+        Route::resource('clients', ClientController::class);
         Route::middleware(['auth'])->group(function () {
             Route::redirect('settings', 'settings/profile');
 

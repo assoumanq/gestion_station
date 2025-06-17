@@ -9,7 +9,9 @@ use Carbon\Carbon ;
 
 class FactureClientComponent extends Component
 {
+    public $formVisible= false;
     public $facture;
+    public $factures = [];
     public $client_id ;
     public $date_facture ;
     public $numero_facture ;
@@ -42,12 +44,24 @@ class FactureClientComponent extends Component
             $this->montant_ttc=$this->facture->montant_ttc;
             $this->statut=$this->facture->statut;
             $this->lignes=$this->facture->lignes->toArray();
+            $this->formVisible = true;
         }else{
             $this->facture=null;
             $this->date_facture=Carbon::now()->format('Y-m-d');
             $this->numero_facture='FAC-' . now()->year . '-' . str_pad(FactureClient::count() + 1,3, '0', STR_PAD_LEFT);
+            $this->formVisible = false;
         }
+    
     }
+public function afficherFormulaire()
+{
+    $this->resetExcept(['factures','formVisible']);
+    $this->formVisible = true;
+    $this->facture=null;
+    $this->date_facture=Carbon::now()->format('Y-m-d');
+    $this->numero_facture='FAC-' . now()->year . '-' . 
+    str_pad(FactureClient::count() + 1,3, '0',STR_PAD_LEFT);
+}
 
     public function addLigne()
     {
@@ -110,6 +124,7 @@ $this->reset(['description','quantite','prix_unitaire']);
         }
 
         session()->flash('message', 'Facture créée avec succès !') ;
+        $this->formisible = true;
         return redirect()->to('/factures/' . $facture->id) ; // Recharge avec l’ID pour activer le mode paiement
     }
 
@@ -143,6 +158,18 @@ $this->reset(['description','quantite','prix_unitaire']);
 
         $this->reset(['montant_paiement', 'mode_paiement', 'date_paiement']) ;
         session()->flash('message', 'Paiement effectué avec succès !') ;
+        return redirect()->to('/factures/create') ;
+    }
+    public function supprimerFacture($id)
+    {
+        $facture = FactureClient::find($id);
+        if($facture){
+            $facture->delete();
+            $this->factures = $this->factures->except($id);
+            session()->flash('message', 'facture supprimer avec succès.') ;
+        }else{
+            session()->flash('error', 'Facture introuvable.') ;
+        }
     }
     public function getMontantPayeProperty()
     {
@@ -157,8 +184,11 @@ $this->reset(['description','quantite','prix_unitaire']);
     {
         return view('livewire.facture-client-component', [
             'clients' => Client ::all(),
+            $this->factures = FactureClient::with('client')->latest()->get(),
             'montant_paye'=>$this->facture ? $this->facture->montantPaye() : 0,
             'reste_a_payer'=>$this->facture ? $this->facture->resteAPayer() : 0,
+           
+            
         ]) ;
     }
    

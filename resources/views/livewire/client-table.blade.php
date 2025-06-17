@@ -4,7 +4,7 @@
         <input
             type="text"
             wire:model.debounce.500ms="search"
-            placeholder="Rechercher un utilisateur..."
+            placeholder="Rechercher un client..."
             class="input input-bordered w-full md:w-1/3"
         />
 
@@ -25,14 +25,17 @@
             <thead class="bg-base-200">
                 <tr>
                     <th>#</th>
-                    <th>Utilisateur</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
                     <th>Email</th>
-                    <th>Rôle</th>
+                    <th>Adresse</th>
+                    <th>Telephone</th>
+                   
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($clients as $index => $user)
+                @forelse($clients as $index => $client)
                     <tr>
                         <td>{{ $loop->iteration + ($clients->currentPage() - 1) * $clients->perPage() }}</td>
 
@@ -49,13 +52,17 @@
                                 </span>
                                 </div>
                                 <div>
-
+                                <div class="font-semibold">{{ $client->nom }}</div>
+                               
                                 </div>
                             </div>
                         </td>
+                        <td class="text-sm text-gray-700">{{ $client->prenom }}</td>
+
 
                         <!-- Email -->
                         <td class="text-sm text-gray-700">
+                        {{ $client->email }}
 
                         </td>
 
@@ -64,6 +71,14 @@
                             <span class="badge badge-outline badge-primary text-xs">
 
                             </span>
+                            {{ $client->adresse }}
+                        </td>
+                        <td>
+                            <span class="badge badge-outline badge-primary text-xs">
+
+                            </span>
+                            {{ $client->telephone }}
+                            
                         </td>
 
                         <!-- Actions -->
