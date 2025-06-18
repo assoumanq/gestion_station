@@ -1,48 +1,35 @@
 
 
 <div>
-
-<div class= "mt-6 border-t pt-4 ">
-    @if(!$formVisible && !$facture)
-<button wire:click="afficherFormulaire" class="bg-blue-500 text-white px-2 py-1 rounded">Nouvelle Facture</button>
-@endif 
+<div class="space-y-4">
+ 
+        <div class="flex items-center justify-between">
+       
 @if(!$formVisible)
-    <h3 class= "font-semibold text-lg mb-2">Liste des Factures</h3>
+            <h1 class="text-xl font-semibold">Liste des factures</h1>
+            <button wire:click="afficherFormulaire" class="btn btn-success mb-3 "><flux-button icon="plus" color="success">Ajoutter Facture</flux-button></button>
+        </div>
+
+
     
-    <table class= "w-full table-auto border">
-        <thead>
-            <tr class= "bg-gray-100 ">
-                <th class= "px-2 py-1 border ">#</th>
-                <th class= "px-2 py-1 border ">Client</th>
-                <th class= "px-2 py-1 border ">Date</th>
-                <th class= "px-2 py-1 border ">Montant TTC</th>
-                <th class= "px-2 py-1 border ">Statut</th>
-                <th class= "px-2 py-1 border ">Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            
-            @foreach($factures as $f)
-                <tr>
-                    <td class= "px-2 py-1 border ">{{ $f->numero }}</td>
-                    <td class= "px-2 py-1 border ">{{ $f->client->nom }} {{ $f->client->prenom }}</td>
-                    <td class= "px-2 py-1 border ">{{ \Carbon\Carbon ::parse($f->date_facture)->format('d/m/Y') }}</td>
-                    <td class= "px-2 py-1 border ">{{ $f->montant_ttc }} FCFA</td>
-                    <td class= "px-2 py-1 border ">{{ $f->statut }}</td>
-                    <td class= "px-2 py-1 border">
-                        <a href= "{{ url('/factures/' . $f->id) }} " class="text-blue-600 hover:underline">Voir</a>
-                        <button wire:click="supprimerFacture({{$f->id}})" class="text-red-600 hover:underline">Supprimer</button>
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
+        @if(session('success'))
+        <div class="p-4 text-sm text-green-700 bg-green-100 rounded-lg dark:bg green-800 dark:text-green-200">{{ session('success') }}</div>
+        @endif
+
+
+
+        <div class="overflow-x-auto">
+            <livewire:facture-table></livewire:facture-table>
+        </div>
+
+
+    </div>
+
+
 @else
+<div class="max-w-4xl mx-auto p-6 bg-white rounded shadow">
     <h2 class="font-semibold">@if($facture) Détail de la Facture @else Nouvelle Facture @endif</h2>
     <form wire:submit.prevent="{{ $facture ? 'effectuerPaiement' : 'enregistrerFacture'}}">
-
-
         @if( !$facture)
         <label class="block">Client</label>
         <select wire:model="client_id" class="border rounded w-full mb-2">
@@ -76,7 +63,7 @@
                 <input type="text" wire:model="description" placeholder="Description " class="border rounded px-2 mb-1">
                 <input type="number" wire:model="quantite" placeholder="Quantité " class="border rounded px-2 mb-1">
                 <input type="number" wire:model="prix_unitaire" placeholder="Prix Unit. " class="border rounded px-2 mb-1">
-                <button type="button" wire:click="addLigne" class="bg-blue-500 text-white px-2 py-1 rounded">Ajouter Ligne</button>
+                <button type="button" wire:click="addLigne"  class="btn btn-xs btn-outline btn-blue">  Ajouter Ligne</button>
             </div>
         </div>
         @endif
@@ -94,7 +81,6 @@
         </div>
         @endif
 
-
         <div class="my-2">
             <div class="border p-2 my-1">
                 <p><strong> HT : {{ $montant_ht }} FCFA</strong></p>
@@ -105,7 +91,7 @@
         </div>
         @if( !$facture)
         <input type="hidden" wire:model="statut">
-        <button type="submit" style="display:block !important; background:green; color:white; font-size: 20px;">Enregistrer la facture</button>
+        <button type="submit" class="btn btn-xs btn-outline btn-info">Enregistrer la facture</button>
         @endif
         @if($facture && $reste_a_payer > 0)
 
@@ -120,7 +106,7 @@
             </select>
             <input type="date" wire:model="date_paiement" class="border rounded w-full mb-1">
 
-            <button type="submit" style="display:block !important; background:green; color:white; font-size: 20px;">Payer</button>
+            <button type="submit" class="btn btn-xs btn-outline btn-success">Payer</button>
         </div>
         @endif
         @if($facture)
@@ -133,6 +119,7 @@
         </div>
         @endif
     </form>
+</div>
     @endif
     @if (session()->has('message'))
     <div class="text-green-600 mt-4">{{ session('message') }}</div>
