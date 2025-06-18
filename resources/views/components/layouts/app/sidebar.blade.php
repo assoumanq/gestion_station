@@ -23,8 +23,7 @@
                 <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Fournisseurs') }}</flux:navlist.item>
             </flux:navlist.group>
             <flux:navlist.group expandable heading="Produits/Services" class="hidden lg:grid">
-                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Produits') }}</flux:navlist.item>
-                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Services') }}</flux:navlist.item>
+                <flux:navlist.item icon="home" :href="route('product.index')" :current="request()->routeIs('product.index')" wire:navigate>{{ __('Produits & services') }}</flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Stock') }}</flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Entrepot') }}</flux:navlist.item>
             </flux:navlist.group>

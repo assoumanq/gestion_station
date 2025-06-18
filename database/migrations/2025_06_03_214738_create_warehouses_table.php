@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('warehouses', function (Blueprint $table) {
             $table->id();
+            $table->string('nom');
+            $table->string('emplacement')->nullable();
             $table->timestamps();
         });
     }

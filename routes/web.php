@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -32,6 +33,9 @@ foreach (config('tenancy.central_domains') as $domain) {
             Volt::route('settings/password', 'settings.password')->name('settings.password');
             Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
         });
+
+
+        Route::get('/produits', [ProductController::class, 'index'])->name('product.index');
     });
 }
 
