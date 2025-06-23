@@ -10,6 +10,7 @@ use Carbon\Carbon ;
 class FactureFournisseurComponent extends Component
 {
     public $facture;
+    public $formVisible= false;
     public $fournisseur_id ;
     public $date_facture ;
     public $numero_facture ;
@@ -42,12 +43,23 @@ class FactureFournisseurComponent extends Component
             $this->montant_ttc=$this->facture->montant_ttc;
             $this->statut=$this->facture->statut;
             $this->lignes=$this->facture->lignes->toArray();
+            $this->formVisible = true;
         }else{
             $this->facture=null;
             $this->date_facture=Carbon::now()->format('Y-m-d');
             $this->numero_facture='FAC-' . now()->year . '-' . str_pad(FactureFournisseur::count() + 1,3, '0', STR_PAD_LEFT);
+            $this->formVisible = false;
         }
     }
+    public function afficherFormulaire()
+{
+    $this->resetExcept(['factures','formVisible']);
+    $this->formVisible = true;
+    $this->facture=null;
+    $this->date_facture=Carbon::now()->format('Y-m-d');
+    $this->numero_facture='FAC-' . now()->year . '-' . 
+    str_pad(FactureFournisseur::count() + 1,3, '0',STR_PAD_LEFT);
+}
 
     public function addLigne()
     {
@@ -155,6 +167,7 @@ $this->reset(['description','quantite','prix_unitaire']);
     
     public function render()
     {
+        $this->factures = FactureFournisseur::with('fournisseur')->latest()->get();
         return view('livewire.facture-fournisseur-component', [
             'fournisseurs' => Fournisseur ::all(),
             'montant_paye'=>$this->facture ? $this->facture->montantPaye() : 0,

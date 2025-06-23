@@ -1,3 +1,6 @@
+@php_check_syntaxuse Illuminate\Support\Str;
+@endphp
+
 <div class="p-4">
     <!-- Barre de recherche et filtre par page -->
     <div class="flex flex-col md:flex-row items-center justify-between mb-4 gap-2">
@@ -17,8 +20,11 @@
             </select>
             <span class="text-sm">par page</span>
         </div>
+        <button type="submit" class="btn btn-sm">Rechercher</button>
+        
+        
     </div>
-
+    
     <!-- Tableau des utilisateurs -->
     <div class="overflow-x-auto rounded-lg shadow">
         <table class="table table-zebra">
@@ -50,7 +56,7 @@
                                     <span
                                         class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
                                     >
-
+                                    {{ Str::ucfirst(Str::substr($f->client->nom, 0, 1))}}
                                     </span>
                                 </span>
                                 </div>
@@ -78,9 +84,9 @@
                        
                         <!-- Actions -->
                         <td class="text-center">
-                            <button wire:click="supprimerFacture" class="btn btn-xs btn-outline btn-info">Détails</button>
+                            
                             <a href= "{{ url('/factures/' . $f->id) }} " class="btn btn-xs btn-outline btn-info">Voir</a>
-                        <button wire:click="supprimerFacture({{$f->id}})" class="btn btn-xs btn-outline btn-danger">Supprimer</button>
+                        <button wire:click="supprimerFacture({{$f->id}})"class="btn btn-xs btn-error"  onclick="return confirm('Confirmer la suppression ?')">Supprimer</button>
                     </td>
                 </tr>
 

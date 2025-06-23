@@ -10,13 +10,13 @@ class MouvementStock extends Model
     //
     use HasFactory;
 
-    protected $fillable = ['produit_id', 'entrepot_id', 'type', 'quantite', 'motif'];
+    protected $fillable = ['product_id', 'warehouse_id', 'type', 'quantite', 'motif'];
 
-    public function produit() {
+    public function product() {
         return $this->belongsTo(Product::class);
     }
 
-    public function entrepot() {
+    public function warehouse() {
         return $this->belongsTo(Warehouse::class);
     }
 }

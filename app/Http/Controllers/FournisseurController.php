@@ -10,7 +10,7 @@ class FournisseurController extends Controller
     public function index()
     {
         $fournisseurs = Fournisseur ::all() ;
-        return view('fourisseurs.index', compact('fournisseurs')) ;
+        return view('fournisseurs.index', compact('fournisseurs')) ;
     }
 
     /**

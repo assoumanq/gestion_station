@@ -10,7 +10,7 @@ class Warehouse extends Model
     //
     use HasFactory;
     protected $fillable = ['nom', 'emplacement'];
-
+    protected $tables='warehouses';
     public function stocks()
     {
         return $this->hasMany(Stock::class);

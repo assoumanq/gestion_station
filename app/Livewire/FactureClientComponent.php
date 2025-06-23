@@ -124,14 +124,14 @@ $this->reset(['description','quantite','prix_unitaire']);
         }
 
         session()->flash('message', 'Facture créée avec succès !') ;
-        $this->formisible = true;
+        $this->formVisible = true;
         return redirect()->to('/factures/' . $facture->id) ; // Recharge avec l’ID pour activer le mode paiement
     }
 
     Public function effectuerPaiement()
     {
         $this->validate([
-            'montant_paiement' => 'required|numeric|min :0.01',
+            'montant_paiement' => 'required|numeric|min:0.01',
             'mode_paiement' => 'required|string',
             'date_paiement' => 'required|date',
         ]) ;
@@ -182,9 +182,9 @@ $this->reset(['description','quantite','prix_unitaire']);
     
     public function render()
     {
+            $this->factures = FactureClient::with('client')->latest()->get();
         return view('livewire.facture-client-component', [
             'clients' => Client ::all(),
-            $this->factures = FactureClient::with('client')->latest()->get(),
             'montant_paye'=>$this->facture ? $this->facture->montantPaye() : 0,
             'reste_a_payer'=>$this->facture ? $this->facture->resteAPayer() : 0,
            

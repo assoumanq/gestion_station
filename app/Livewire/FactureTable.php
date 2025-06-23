@@ -5,12 +5,16 @@ namespace App\Livewire;
 use App\Models\FactureClient;
 use Livewire\Component;
 use Livewire\WithPagination;
+use App\Models\Client;
 
 class FactureTable extends Component
 {
     use WithPagination;
     public $search = '';
     public $perPage = 5;
+    public $facture;
+    
+
 
     protected $paginationTheme = 'tailwind'; // ou 'bootstrap' si tu utilises bootstrap
 
@@ -24,6 +28,18 @@ class FactureTable extends Component
     public function updatingPerPage()
     {
         $this->resetPage();
+    }
+    
+    public function supprimerFacture($id)
+    {
+        $facture = FactureClient::find($id);
+        if($facture){
+            $facture->delete();
+           
+            session()->flash('message', 'facture supprimer avec succès.') ;
+        }else{
+            session()->flash('error', 'Facture introuvable.') ;
+        }
     }
 
     public function render()

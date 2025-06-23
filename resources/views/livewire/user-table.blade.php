@@ -1,6 +1,18 @@
 <div class="p-4">
+
+@if (session()->has('message'))
+    <div
+        x-data="{ show: true }"
+        x-init="setTimeout(() => show = false, 3000)"
+        x-show="show"
+        x-transition
+        class="fixed top-4 right-4 z-50 bg-success text-white px-4 py-2 rounded shadow-lg">
+        {{ session('message') }}
+    </div>
+    @endif
     <!-- Barre de recherche et filtre par page -->
-    <div class="flex flex-col md:flex-row items-center justify-between mb-4 gap-2">
+    
+    <form method="GET" class="flex flex-col md:flex-row items-center justify-between mb-4 gap-2">
         <input
             type="text"
             wire:model.debounce.500ms="search"
@@ -10,14 +22,16 @@
 
         <div class="flex items-center gap-2">
             <label class="text-sm">Afficher</label>
-            <select wire:model="perPage" class="select select-sm select-bordered">
-                <option value="5">5</option>
-                <option value="10">10</option>
-                <option value="25">25</option>
+            <select name="perPage" onchange="this.form.submit()" class="select select-sm select-bordered">
+                <option value="5" {{ request('perPage') == 5 ? 'selected' : '' }}>5</option>
+                <option value="10" {{ request('perPage') == 10 ? 'selected' : '' }}>10</option>
+                <option value="25" {{ request('perPage') == 25 ? 'selected' : '' }}>25</option>
             </select>
             <span class="text-sm">par page</span>
         </div>
-    </div>
+        <button type="submit" class="btn btn-sm">Rechercher</button>
+        <button type="button" class="btn btn-primary btn-sm" wire:click="openModal">+ Ajouter</button>
+</form>
 
     <!-- Tableau des utilisateurs -->
     <div class="overflow-x-auto rounded-lg shadow">
@@ -68,9 +82,11 @@
                         </td>
 
                         <!-- Actions -->
-                        <td class="text-center">
-                            <button class="btn btn-xs btn-outline btn-info">Détails</button>
-                        </td>
+                        <td class="text-center space-x-2">
+                        <button wire:click="openModal({{ $user->id }})" class="btn btn-xs btn-warning">Modifier</button>
+                        <button wire:click="delete({{ $user->id }})" class="btn btn-xs btn-error"
+                            onclick="return confirm('Confirmer la suppression ?')">Supprimer</button>
+                    </td>
                     </tr>
                 @empty
                     <tr>
@@ -80,9 +96,73 @@
             </tbody>
         </table>
     </div>
+      <!-- Pagination -->
+      <div class="mt-4">
+        {{ $users->appends(['search' => request('search'), 'perPage' => request('perPage')])->links() }}
+    </div>
 
-    <!-- Pagination -->
-    <div class="mt-4">
-        {{ $users->links() }}
+    <!-- Modal animé -->
+    <div
+        wire:ignore.self
+        x-data="{ show: @entangle('showModal') }"
+        x-show="show"
+        x-transition.opacity
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+        <div
+            x-show="show"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            @click.outside="show = false"
+            class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg transform transition-all dark:bg-gray-800">
+            <h2 class="text-lg font-semibold mb-4">{{ $isEdit ? 'Modifier' : 'Ajouter' }} un utilisateur</h2>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="label">Nom</label>
+                    <input type="text" wire:model.defer="name" class="input input-bordered w-full">
+                    @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                <label for="email">Email</label>
+                <input type="email" wire:model.defer="email" class="input input-bordered w-full">
+                    @error('email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
+                <div>
+                <label for="password">Password</label>
+                <input type="password" wire:model.defer="password" class="input input-bordered w-full">
+                    @error('password') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
+                <label for="password">Password Confirmation</label>
+                <input type="password" wire:model.defer="password_confirmation" class="input input-bordered w-full">
+                    @error('password') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="flex gap-2">
+                
+            <label for="role">Rôle</label>
+            <select wire:model.defer="role" class="input input-bordered w-full">
+                @foreach($this->roles as $role)
+                    <option value="{{ $role->name }}">{{ ucfirst($role->name) }}</option>
+                @endforeach
+            </select>
+            @error('role') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        </div>
+
+                    
+           
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button class="btn" wire:click="$set('showModal', false)">Annuler</button>
+                <button class="btn btn-primary" wire:click="save">{{ $isEdit ? 'Mettre à jour' : 'Créer' }}</button>
+            </div>
+        </div>
     </div>
 </div>
+
+
+

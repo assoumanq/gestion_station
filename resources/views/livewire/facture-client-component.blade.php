@@ -7,7 +7,8 @@
        
 @if(!$formVisible)
             <h1 class="text-xl font-semibold">Liste des factures</h1>
-            <button wire:click="afficherFormulaire" class="btn btn-success mb-3 "><flux-button icon="plus" color="success">Ajoutter Facture</flux-button></button>
+            <button  wire:click="afficherFormulaire" class="btn btn-primary btn-sm" wire:click="openModal">+ Ajouter</button>
+           
         </div>
 
 

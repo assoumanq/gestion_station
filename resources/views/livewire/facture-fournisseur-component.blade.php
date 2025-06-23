@@ -1,4 +1,30 @@
 <div>
+<div class="space-y-4">
+ 
+ <div class="flex items-center justify-between">
+
+@if(!$formVisible)
+     <h1 class="text-xl font-semibold">Liste des factures</h1>
+     <button  wire:click="afficherFormulaire" class="btn btn-primary btn-sm" wire:click="openModal">+ Ajouter</button>
+    
+ </div>
+
+
+
+ @if(session('success'))
+ <div class="p-4 text-sm text-green-700 bg-green-100 rounded-lg dark:bg green-800 dark:text-green-200">{{ session('success') }}</div>
+ @endif
+
+
+
+ <div class="overflow-x-auto">
+     <livewire:facture-fournisseur-table></livewire:facture-fournisseur-table>
+ </div>
+
+
+</div>
+@else
+<div class="max-w-4xl mx-auto p-6 bg-white rounded shadow">
     <h2 class="font-semibold">@if($facture) Détail de la Facture @else Nouvelle Facture @endif</h2>
     <form wire:submit.prevent="{{ $facture ? 'effectuerPaiement' : 'enregistrerFacture'}}">
 
@@ -37,7 +63,7 @@
             <input type="text" wire:model="description" placeholder="Description " class="border rounded px-2 mb-1">
             <input type="number" wire:model="quantite" placeholder= "Quantité " class="border rounded px-2 mb-1">
             <input type="number" wire:model="prix_unitaire" placeholder="Prix Unit. " class="border rounded px-2 mb-1">
-            <button type="button" wire:click="addLigne" class="bg-blue-500 text-white px-2 py-1 rounded">Ajouter Ligne</button>
+            <button type="button" wire:click="addLigne" class="btn btn-xs btn-outline btn-blue">Ajouter Ligne</button>
         </div>
     </div>
     @endif
@@ -65,7 +91,7 @@
 </div>
     @if( !$facture)
 <input type="hidden" wire:model="statut">
-        <button type="submit" style="display:block !important; background:green; color:white; font-size: 20px;">Enregistrer la facture</button>
+        <button type="submit" class="btn btn-xs btn-outline btn-info">Enregistrer la facture</button>
    @endif
         @if($facture && $reste_a_payer > 0)
         
@@ -80,7 +106,7 @@
 </select>
             <input type= "date" wire:model="date_paiement" class="border rounded w-full mb-1">
             
-            <button type="submit" style="display:block !important; background:green; color:white; font-size: 20px;">Payer</button>
+            <button type="submit" class="btn btn-xs btn-outline btn-success">Payer</button>
         </div>
         @endif
 @if($facture)
@@ -93,7 +119,7 @@
 </div>
     @endif
 </form>
-
+@endif
 @if (session()->has('message'))
     <div class="text-green-600 mt-4">{{ session('message') }}</div>
 @endif

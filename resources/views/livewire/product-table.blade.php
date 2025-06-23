@@ -120,7 +120,7 @@
                         @error('type') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
                     <div class="w-1/2">
-                        <label class="label">Prix d’achat</label>
+                        <label class="label">Prix d'achat</label>
                         <input type="number" wire:model.defer="prix_achat" class="input input-bordered w-full">
                         @error('prix_achat') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>

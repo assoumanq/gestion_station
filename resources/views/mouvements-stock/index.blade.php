@@ -1,8 +1,7 @@
-<x-layouts.app :title="__('Roles')">
+<x-layouts.app :title="__('Mouvements stocks')">
     <div class="space-y-4">
         <div class="flex items-center justify-between">
-            <h1 class="text-xl font-semibold">Liste des entrepots</h1>
-            <a href="{{ route('roles.create') }} " class="btn btn-success mb-3 "><flux-button icon="plus" color="success">Ajouter un entrepot</flux-button></a>
+            <h1 class="text-xl font-semibold">Liste des mouvements</h1>
         </div>
         @if(session('success'))
         <div class="p-4 text-sm text-green-700 bg-green-100 rounded-lg dark:bg green-800 dark:text-green-200">{{ session('success') }}</div>
@@ -11,8 +10,7 @@
 
 
         <div class="overflow-x-auto">
-            <livewire:warehouse-table></livewire:warehouse-table>
-    
+            <livewire:mouvement-stock-table></livewire:mouvement-stock-table>
         </div>
 
 
