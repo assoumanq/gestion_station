@@ -90,6 +90,50 @@ Route::get('/factures-fournisseur',function()
     return view('factures-fournisseur.index');
 })->name('factures-fournisseur.index');
 
+Route::get('/employes',function()
+{
+    return view('employes.index');
+})->name('employes.index');
+
+
+Route::get('/shifts',function()
+{
+    return view('shifts.index');
+})->name('shift.index');
+
+Route::get('/ventes-produit',function()
+{
+    return view('ventes-produit.index');
+})->name('ventes-produit.index');
+
+
+Route::get('/salaires',function()
+{
+    return view('salaires.index');
+})->name('salaires.index');
+
+Route::get('/categories',function()
+{
+    return view('categories.index');
+})->name('categories.index');
+
+
+Route::get('/depenses',function()
+{
+    return view('depenses.index');
+})->name('depenses.index');
+
+Route::get('/caisses',function()
+{
+    return view('caisses.index');
+})->name('caisses.index');
+
+
+Route::get('/comptes',function()
+{
+    return view('comptes.index');
+})->name('comptes.index');
+
 
 
 require __DIR__ . '/auth.php';

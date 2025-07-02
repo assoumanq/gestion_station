@@ -44,6 +44,7 @@
                     <th>Nom</th>
                     <th>Cuve</th>
                     <th>Statut</th>
+                    <th>Prix(L)</th>
 
                    
                     <th class="text-center">Actions</th>
@@ -83,7 +84,7 @@
 </span>
 
                         </td>
-
+                        <td class="text-sm text-gray-700">{{ $pompe->prix_litre }}</td>
                         <!-- Rôle -->
                         
 
@@ -152,6 +153,12 @@
                         </select>
                         @error('statut') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
+
+                    <div>
+                <label for="label">Prix(L)</label>
+                <input type="number" wire:model.defer="prix_litre" class="input input-bordered w-full">
+                    @error('prix_litre') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
 
 </div>
                     <div class="mt-6 flex justify-end gap-2">

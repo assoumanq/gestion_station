@@ -141,6 +141,6 @@ $stocks=Stock::with(['product','warehouse'])->paginate($this->perPage);
     public function delete($id)
     {
         Stock::destroy($id);
-        session()->flash('message', 'Produit supprimé.');
+        session()->flash('message', 'Stock supprimé.');
     }
 }

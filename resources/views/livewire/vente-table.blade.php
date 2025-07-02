@@ -9,6 +9,9 @@
         {{ session('message') }}
     </div>
     @endif
+
+
+
    <!-- Barre de recherche et filtre -->
    <form method="GET" class="flex flex-col md:flex-row items-center justify-between mb-4 gap-2">
         <input
@@ -37,10 +40,12 @@
                 <tr>
                     <th>#</th>
                     <th>Pompe</th>
+                    <th>Employe</th>
                     <th>Date</th>
                     <th>Litres</th>
                     <th>Debut</th>
                     <th>Fin</th>
+                    <th>Montant</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -49,10 +54,12 @@
             <tr>
                         <td>{{ $loop->iteration + ($ventes->currentPage() - 1) * $ventes->perPage() }}</td>
                         <td>{{ $vente->pompe->nom ?? 'N/A' }}</td>
+                        <td>{{ $vente->employe->nom ?? 'N/A' }}</td>
                         <td>{{ \Carbon\Carbon ::parse($vente->date_vente)->format('d/m/Y') }}</td>
                         <td>{{ number_format($vente->quantite, 2, ',', ' ') }}</td>
                         <td>{{ $vente->index_ouverture }}</td>
                         <td>{{ $vente->index_fermeture }}</td>
+                        <td>{{ $vente->montant }}</td>
                         <td class="text-center space-x-2">
                         <button wire:click="openModal({{ $vente->id }})" class="btn btn-xs btn-warning">Modifier</button>
                         <button wire:click="delete({{ $vente->id }})" class="btn btn-xs btn-error"
@@ -116,6 +123,17 @@
                         @error('pompe_id') <span class= "text-red-600 text-sm">{{ $message }}</span> @enderror
                        
                     </div>
+                    <div>
+    <label for="employe_id" class="block mb-1 font-medium">Employé</label>
+    <select wire:model="employe_id" id="employe_id" class="select select-bordered w-full">
+        <option value= "">-- Choisir un employé --</option>
+        @foreach(\App\Models\Employe ::all() as $employe)
+            <option value="{{ $employe->id }}">{{ $employe->nom }}</option>
+        @endforeach
+    </select>
+    @error('employe_id') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
+</div>
+
    
 
     

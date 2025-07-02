@@ -27,6 +27,7 @@
                 <flux:navlist.item icon="home" :href="route('stocks.index')" :current="request()->routeIs('stocks.index')" wire:navigate>{{ __('Stock') }}</flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('warehouses.index')" :current="request()->routeIs('warehouses.index')" wire:navigate>{{ __('Entrepot') }}</flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('mouvements-stock.index')" :current="request()->routeIs('mouvements-stock.index')" wire:navigate>{{ __('Mouvement Stock') }}</flux:navlist.item>
+                <flux:navlist.item icon="home" :href="route('ventes-produit.index')" :current="request()->routeIs('ventes-produit.index')" wire:navigate>{{ __('Vente Produit') }}</flux:navlist.item>
                 
             </flux:navlist.group>
             <flux:navlist.group expandable heading="Ventes du carburants" class="hidden lg:grid">
@@ -39,6 +40,17 @@
             <flux:navlist.group expandable heading="Factures" class="hidden lg:grid">
                 <flux:navlist.item icon="home" :href="route('factures.index')" :current="request()->routeIs('factures.index')" wire:navigate>{{ __('Factures clients') }}</flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('factures-fournisseur.index')" :current="request()->routeIs('factures-fournisseur.index')" wire:navigate>{{ __('Factures fournisseur') }}</flux:navlist.item>
+            </flux:navlist.group>
+
+            <flux:navlist.group expandable heading="Finances" class="hidden lg:grid">
+                <flux:navlist.item icon="home" :href="route('caisses.index')" :current="request()->routeIs('caisses.index')" wire:navigate>{{ __('Caisse') }}</flux:navlist.item>
+                <flux:navlist.item icon="home" :href="route('depenses.index')" :current="request()->routeIs('depenses.index')" wire:navigate>{{ __('Depense') }}</flux:navlist.item>
+            </flux:navlist.group>
+
+            <flux:navlist.group expandable heading="RH" class="hidden lg:grid">
+                <flux:navlist.item icon="home" :href="route('employes.index')" :current="request()->routeIs('employes.index')" wire:navigate>{{ __('Employes') }}</flux:navlist.item>
+                <flux:navlist.item icon="home" :href="route('salaires.index')" :current="request()->routeIs('salaires.index')" wire:navigate>{{ __('Salaires') }}</flux:navlist.item>
+                <flux:navlist.item icon="home" :href="route('comptes.index')" :current="request()->routeIs('comptes.index')" wire:navigate>{{ __('Compte Employes') }}</flux:navlist.item>
             </flux:navlist.group>
 
         </flux:navlist>

@@ -10,7 +10,7 @@ class Pompe extends Model
     //
     use HasFactory;
 
-    protected $fillable = ['nom', 'cuve_id', 'statut'];
+    protected $fillable = ['nom', 'cuve_id', 'statut','prix_litre'];
 protected $table='pompes';
     public function cuve() {
         return $this->belongsTo(Cuve::class);
@@ -18,6 +18,11 @@ protected $table='pompes';
     public function ventes() {
         return $this->hasMany(Vente::class);
     }
+
+    public function shifts()
+{
+    return $this->hasMany(Shift::class);
+}
 
    
 }

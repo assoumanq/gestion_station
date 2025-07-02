@@ -19,7 +19,7 @@ class PompeTable extends Component
     public $isEdit = false;
     public $pompeId;
 
-    public $nom, $cuve_id, $statut;
+    public $nom, $cuve_id, $statut,$prix_litre;
 
     protected $paginationTheme = 'tailwind';
     protected function rules() {
@@ -28,6 +28,7 @@ class PompeTable extends Component
         'nom' => 'required|string|max:255',
         'cuve_id' => 'required|exists:cuves,id',
        'statut'=>'required|in:active,inactive',
+       'prix_litre' => 'required|numeric|min:0',
     
     ];
 }
@@ -59,13 +60,13 @@ $cuves=Cuve::all();
     public function openModal($id = null)
     {
         $this->resetValidation();
-        $this->reset(['nom', 'cuve_id', 'statut', 'pompeId']);
+        $this->reset(['nom', 'cuve_id', 'statut','prix_litre', 'pompeId']);
         $this->showModal = true;
         $this->isEdit = false;
 
         if ($id) {
             $pompe =Pompe::findOrFail($id);
-            $this->fill($pompe->only(['nom', 'cuve_id', 'statut']));
+            $this->fill($pompe->only(['nom', 'cuve_id', 'statut','prix_litre']));
             $this->pompeId = $pompe->id;
             $this->isEdit = true;
         }
@@ -79,6 +80,7 @@ $cuves=Cuve::all();
             'nom' => $this->nom,
             'cuve_id' => $this->cuve_id,
             'statut' => $this->statut,
+            'prix_litre' => $this->prix_litre,
         ];
 
         if ($this->isEdit) {
@@ -90,7 +92,7 @@ $cuves=Cuve::all();
         }
 
         $this->showModal = false;
-        $this->reset(['nom', 'cuve_id', 'statut', 'pompeId', 'isEdit']);
+        $this->reset(['nom', 'cuve_id', 'statut','prix_litre', 'pompeId', 'isEdit']);
     }
 
     public function delete($id)
