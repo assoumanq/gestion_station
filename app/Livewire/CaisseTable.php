@@ -19,10 +19,11 @@ class CaisseTable extends Component
 
     public $showModal = false;
     public $isEdit = false;
-   
+   public $montantDuJour=0;
     public $montantAttendu ;
     public $montantRemis ;
     public $manquant=0 ;
+    public $surplus=0;
     
 
     protected $paginationTheme = 'tailwind';
@@ -34,7 +35,8 @@ class CaisseTable extends Component
     }
 public function mount()
 {
-    $this->montantAttendu=Caisse::getSolde();
+    $this->montantAttendu=Caisse::getSoldeDuJour();
+    $this->montantDuJour=$this->montantAttendu;
     $this->manquant=0;
 }
     public function updatedPerPage()
@@ -47,7 +49,7 @@ public function mount()
     }
     public function openModal()
     {
-        $this->montantAttendu = Caisse::getSolde();
+        $this->montantAttendu = Caisse::getSoldeDuJour();
         $this->montantRemis=null;
         $this->manquant=0;
         $this->showModal=true;
@@ -122,13 +124,22 @@ public function mount()
             ) ;
             session()->flash('error', "Manquant détecté : {$this->manquant} fcfa") ;
         }
+        elseif($this->manquant<0)
+        {
+            $this->surplus=abs($this->manquant);
+            Caisse::addMouvement("Surplus detecté",
+            $this->surplus,
+            'info');
+            session()->flash('message',"Surplus detecté : {$this->surplus} fcfa !");
+            $this->manquant=0;
+        }
         else{
             session()->flash('message', "Remise validée avec succès!") ;
         }
     
         $this->montantRemis=null;
         $this->manquant=0;
-        $this->montantAttendu=Caisse::getSolde();
+        $this->montantAttendu=Caisse::getSoldeDuJour();
         $this->showModal=false;
         // Réinitialiser les champs
         
@@ -139,8 +150,8 @@ public function mount()
     public function render()
 
     {     
-        $this->montantAttendu = Caisse::getSolde() ;
-
+        $this->montantAttendu = Caisse::getSoldeDuJour() ;
+        
 
         
         $query=Caisse::query();

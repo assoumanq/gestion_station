@@ -46,7 +46,7 @@ class UserSeeder extends Seeder
             $roleModel = Role::firstOrCreate(['name'=>$role]);
             $roleModel->syncPermissions($permission);
         }
-        $users = [[
+        $users = [[ 
             'name'=>'Samir Abdoulaye',
             'email'=>'samir@gmail.com',
             'password'=> Hash::make('samir1234'),

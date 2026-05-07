@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Spatie\Permission\Traits\HasRoles;
 
+
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
@@ -19,6 +20,8 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+
+  
     protected $fillable = [
         'name',
         'email',

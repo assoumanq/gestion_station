@@ -19,7 +19,7 @@ class VenteProduitTable extends Component
 
     public $search = '';
     public $perPage = 5;
-
+public $messageErreur ;
     public $showModal = false;
     public $isEdit = false;
     public $venteId;
@@ -84,7 +84,7 @@ $ventes=VenteProduit::with(['product','warehouse','employe'])->paginate($this->p
             'ventes'=>$ventes,
             'products'=>Product::all(),
             'warehouses'=>Warehouse::all(),
-            'employes'=>Employe::all(),
+           'employes' => Employe::where('poste', 'caissier')->get(),
             'mouvements'=>$mouvements
         ]);
     }
@@ -118,7 +118,8 @@ $ventes=VenteProduit::with(['product','warehouse','employe'])->paginate($this->p
             ->first() ;
     
         if ( !$stock) {
-            Session()->flash('message', "Ce produit n'est pas disponible dans l'entrepot selectionné") ;
+            $this->addError('warehouse_id', "Ce produit n'est pas disponible dans l'entrepot selectionné") ;
+             
             return ;
         }
     
@@ -128,7 +129,8 @@ $ventes=VenteProduit::with(['product','warehouse','employe'])->paginate($this->p
             $diff = $this->quantite - $ancienneQuantite ;
     
             if ($diff > 0 && $diff > $stock->quantite) {
-                $this->addError('message', "Stock insuffisant : il ne reste que {$stock->quantite} unités") ;
+                $this->addError('quantite', "Stock insuffisant : il ne reste que {$stock->quantite} unités");
+
                 return ;
             }
     
@@ -159,7 +161,7 @@ $ventes=VenteProduit::with(['product','warehouse','employe'])->paginate($this->p
             Session()->flash('message', 'Vente mise à jour avec succès.') ;
         } else {
             if ($this->quantite > $stock->quantite) {
-                $this->addError('message', "Stock insuffisant : il ne reste que {$stock->quantite} unités") ;
+                $this->addError('quantite', "Stock insuffisant : il ne reste que {$stock->quantite} unités") ;
                 return ;
             }
     

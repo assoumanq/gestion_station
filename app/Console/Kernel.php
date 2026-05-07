@@ -23,6 +23,11 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly() ;
     }
+    Protected $routeMiddleware = [
+    // …
+    'redirect.tenant' => \App\Http\Middleware\RedirectTenant ::class,
+] ;
+
 
     /**
      * Register the commands for the application.

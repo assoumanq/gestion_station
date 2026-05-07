@@ -127,7 +127,7 @@
     <label for="employe_id" class="block mb-1 font-medium">Employé</label>
     <select wire:model="employe_id" id="employe_id" class="select select-bordered w-full">
         <option value= "">-- Choisir un employé --</option>
-        @foreach(\App\Models\Employe ::all() as $employe)
+       @foreach($employes as $employe)
             <option value="{{ $employe->id }}">{{ $employe->nom }}</option>
         @endforeach
     </select>

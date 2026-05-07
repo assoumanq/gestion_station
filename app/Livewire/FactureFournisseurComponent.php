@@ -5,12 +5,30 @@ use Livewire\Component ;
 use App\Models\FactureFournisseur ;
 use App\Models\PaiementFournisseur ;
 use App\Models\Fournisseur ;
+use App\Models\Product;
+use App\Models\Depense;
+use App\Models\CategorieDepense;
+use App\Models\Caisse;
+use App\Models\Stock;
+use Livewire\WithPagination;
+use Illuminate\Support\Str;
 use Carbon\Carbon ;
 
 class FactureFournisseurComponent extends Component
 {
+
+
+
+    use WithPagination;
+    public $search = '';
+    public $perPage = 5;
+    public $products=[];
+    public $suggestions=[];
+    public $product_selectionne_id=null;
     public $facture;
     public $formVisible= false;
+      public $isEdit = false;
+   
     public $fournisseur_id ;
     public $date_facture ;
     public $numero_facture ;
@@ -26,12 +44,25 @@ class FactureFournisseurComponent extends Component
     public $montant_paiement ;
     public $mode_paiement ;
     public $date_paiement ;
+
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingPerPage()
+    {
+        $this->resetPage();
+    }
     
     public function mount($id = null)
     {
         $this->description='';
         $this->quantite=1;
-        $this->prix_unitaire=0;
+        $this->prix_unitaire=0;   
+            $this->products=Product::all()->toArray();
+        
         
         if($id){
             $this->facture=FactureFournisseur::with('lignes','paiements')->findOrFail($id);
@@ -43,6 +74,7 @@ class FactureFournisseurComponent extends Component
             $this->montant_ttc=$this->facture->montant_ttc;
             $this->statut=$this->facture->statut;
             $this->lignes=$this->facture->lignes->toArray();
+           
             $this->formVisible = true;
         }else{
             $this->facture=null;
@@ -51,6 +83,17 @@ class FactureFournisseurComponent extends Component
             $this->formVisible = false;
         }
     }
+
+    public function selectionnerProduit($productId)
+{
+    $product = Product::find($productId) ;
+    if ($product) {
+        $this->product_selectionne_id = $product->id ;
+        $this->description = $product->nom ;
+        $this->prix_unitaire = $product->prix_vente ; // ou prix_vente si tu veux
+    }
+}
+
     public function afficherFormulaire()
 {
     $this->resetExcept(['factures','formVisible']);
@@ -75,6 +118,7 @@ class FactureFournisseurComponent extends Component
         $montant_ttc = $montant_ht + $montant_tva ;
 
         $this->lignes[] = [
+            'product_id'=>$this->product_selectionne_id,
             'description' => $this->description,
             'quantite' => $this->quantite,
             'prix_unitaire' => $this->prix_unitaire,
@@ -145,16 +189,64 @@ $this->reset(['description','quantite','prix_unitaire']);
             'date_paiement' => Carbon ::parse($this->date_paiement),
         ]) ;
 
+        $categorie = \App\Models\CategorieDepense::firstOrCreate(['nom' => 'Achat fournisseur']) ;
+
+\App\Models\Depense::create([
+    'description' => 'Paiement facture fournisseur N°' . $this->facture->numero,
+    'categorie_id' => $categorie->id,
+    'montant' => $this->montant_paiement,
+    'date_depense' => $this->date_paiement,
+]) ;
+
+\App\Models\Caisse::addMouvement(
+    'Paiement facture fournisseur N°' . $this->facture->numero,
+    $this->montant_paiement,
+    'sortie',
+    $this->date_paiement
+) ;
+
+
         $this->facture->refresh() ;
         if($this->facture->resteAPayer()==0)
         {
             $this->facture->statut='payée';
             $this->facture->save();
+            foreach($this->facture->lignes as $ligne)
+            {
+               
+                if(!empty($ligne->product_id))
+                {
+                   $stock=\App\Models\Stock::where('product_id',$ligne->product_id)->first();
+                   if($stock)
+                   {
+                    $stock->quantite +=$ligne->quantite;
+                    $stock->save();
+
+                   }else{
+                    \App\Models\Stock::create([
+                        'product_id'=>$ligne->product_id,
+                        'quantite'=>$ligne->quantite,
+                    ]);
+                   }
+                }
+            }
         }
         $this->facture->mettreAJourStatut() ;
 
         $this->reset(['montant_paiement', 'mode_paiement', 'date_paiement']) ;
         session()->flash('message', 'Paiement effectué avec succès !') ;
+    }
+
+    public function supprimerFacture($id)
+    {
+        $facture = FactureFournisseur::find($id);
+        if($facture){
+            $facture->delete();
+           
+            session()->flash('message', 'facture supprimer avec succès.') ;
+        }else{
+            session()->flash('error', 'Facture introuvable.') ;
+        }
     }
     public function getMontantPayeProperty()
     {
@@ -164,12 +256,51 @@ $this->reset(['description','quantite','prix_unitaire']);
     {
         return $this->facture ? $this->facture->resteAPayer() : 0;
     }
-    
+public function updatedDescription($value)
+{
+    $this->suggestions=Product::where('nom','like','%' . $value . '%')
+    ->limit(5)
+    ->get()
+    ->map(function($product)
+    {
+        return[
+            'id'=>$product->id,
+            'nom'=>$product->nom,
+            'prix_vente'=>$product->prix_vente,
+        ];
+    })
+    ->toArray();
+}
+    public function getSuggestionsProperty()
+    {
+        return collect($this->products)->filter(function($product)
+        {
+            return Str::contains(Str::lower($product['nom']),
+            Str::lower($this->description));
+        })
+        ->take(10)
+        ->values();
+    }
     public function render()
     {
-        $this->factures = FactureFournisseur::with('fournisseur')->latest()->get();
+        $factures = FactureFournisseur::with('fournisseur')
+        ->whereHas('fournisseur',
+        function($query)
+             {
+                
+                    $query->where('nom', 'like', '%' . $this->search . '%');
+                })
+                        ->orWhere('numero', 'like', '%' . $this->search . '%')
+                        ->latest()
+                        ->paginate($this->perPage);
+                
+        
+            
+            
+
         return view('livewire.facture-fournisseur-component', [
-            'fournisseurs' => Fournisseur ::all(),
+            'fournisseurs' => Fournisseur::all(),
+            'factures'=>$factures,
             'montant_paye'=>$this->facture ? $this->facture->montantPaye() : 0,
             'reste_a_payer'=>$this->facture ? $this->facture->resteAPayer() : 0,
           

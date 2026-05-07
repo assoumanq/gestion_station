@@ -88,7 +88,7 @@
             x-transition:leave-end="opacity-0 scale-95"
             @click.outside="show = false"
             class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg transform transition-all dark:bg-gray-800">
-            <h2 class="text-lg font-semibold mb-4">{{ $isEdit ? 'Modifier' : 'Ajouter' }} un produit</h2>
+            <h2 class="text-lg font-semibold mb-4">{{ $isEdit ? 'Modifier' : 'Ajouter' }} un employe</h2>
 
             <div class="space-y-4">
                 <div>

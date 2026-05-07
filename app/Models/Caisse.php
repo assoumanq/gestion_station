@@ -20,7 +20,11 @@ public static function addMouvement(string $description, float $montant, string 
         $nouveauSolde = $dernierSolde + $montant ;
     } elseif ($type === 'sortie') {
         $nouveauSolde = $dernierSolde - $montant ;
-    } else {
+       
+    } elseif ($type === 'info') {
+        $nouveauSolde = $dernierSolde;
+    }
+     else {
         throw new \Exception("Type de mouvement inconnu : $type") ;
     }
 
@@ -37,4 +41,20 @@ public static function getSolde()
     $dernierMouvement=self::orderBy('date','desc')->orderBy('id','desc')->first();
     return $dernierMouvement ? $dernierMouvement->solde: 0;
 }
+public static function getSoldeDuJour($date = null)
+{
+    $date = $date ?? now()->toDateString();
+
+    $entrees = self::whereDate('date', $date)
+        ->where('type', 'entree')
+        ->sum('montant');
+
+    $sorties = self::whereDate('date', $date)
+        ->where('type', 'sortie')
+        ->sum('montant');
+
+    return $entrees - $sorties;
+}
+
+
 }

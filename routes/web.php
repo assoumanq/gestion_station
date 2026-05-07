@@ -6,25 +6,41 @@ use App\Http\Controllers\FournisseurController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
-
+ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Livewire\FactureClientComponent;
 use App\Livewire\FactureFournisseurComponent;
 use App\Livewire\CommandeFournisseurComponent;
+use App\Livewire\StatistiquesVentes;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
+ use App\Models\User;
 
-
+ 
 
 foreach (config('tenancy.central_domains') as $domain) {
-    Route::domain($domain)->group(function () {
+    Route::domain($domain)->middleware([
+        'web',
+'auth',
+\Spatie\Permission\Middleware\RoleMiddleware::class.':admin',
+    ])
+    ->group(function () {
 
-        Route::get('/', function () {
-            return redirect('/login');
-        })->name('home');
+  Route ::get('/dashboard', [DashboardController::class,'index']) 
+       
+    ->name('dashboard') ;
 
-        Route::view('dashboard', 'dashboard')
-            ->middleware(['auth', 'verified'])
-            ->name('dashboard');
+    Route ::get('/', function () {
+        return redirect()->route('dashboard') ; // redirection depuis /
+    }) ;
+
+      
+
+Route::get('dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('home');
+
         Route::resource('roles', RoleController::class);
         Route::resource('users', UserController::class);
         Route::resource('clients', ClientController::class);
@@ -40,12 +56,13 @@ foreach (config('tenancy.central_domains') as $domain) {
 
 
         Route::get('/produits', [ProductController::class, 'index'])->name('product.index');
-    });
-}
+    
+
 
 
 Route::get('/factures', FactureClientComponent::class);
 Route::get('/factures/{id}', FactureClientComponent::class);
+
 Route::get('/factures-fournisseur', FactureFournisseurComponent::class);
 Route::get('/factures-fournisseur/{id}', FactureFournisseurComponent::class)->name('factures-fournisseurs.show');
 Route::get('/commandes-fournisseur/create', CommandeFournisseurComponent::class);
@@ -55,6 +72,11 @@ Route::get('/warehouses',function()
 {
     return view('warehouses.index');
 })->name('warehouses.index');
+
+Route::get('/statistiques',function()
+{
+    return view('statistiques.index');
+})->name('statistiques.index');
 Route::get('/stocks',function()
 {
     return view('stocks.index');
@@ -128,11 +150,20 @@ Route::get('/caisses',function()
     return view('caisses.index');
 })->name('caisses.index');
 
+Route::get('/inventaires',function()
+{
+    return view('inventaires.index');
+})->name('inventaires.index');
+
 
 Route::get('/comptes',function()
 {
     return view('comptes.index');
 })->name('comptes.index');
+
+});
+   
+}
 
 
 

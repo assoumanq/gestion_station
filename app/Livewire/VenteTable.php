@@ -209,7 +209,8 @@ if($this->isEdit && $this->venteId){
         return view('livewire.vente-table', [
             'ventes' => $ventes,
             'pompes' => Pompe::all(),
-            'employes' => Employe::all(),
+           'employes' => Employe::where('poste', 'pompiste')->get(),
+
         ]) ;
     }
 }

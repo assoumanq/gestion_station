@@ -1,6 +1,5 @@
 <div class="p-4">
-
-
+    
 @if (session()->has('message'))
     <div
         x-data="{ show: true }"
@@ -11,6 +10,7 @@
         {{ session('message') }}
     </div>
     @endif
+
     <!-- Barre de recherche et filtre par page -->
     <form method="GET" class="flex flex-col md:flex-row items-center justify-between mb-4 gap-2">
         <input

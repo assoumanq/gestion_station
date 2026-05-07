@@ -12,6 +12,7 @@ class LigneFactureFournisseur extends Model
 
     Protected $fillable = [
         'facture_fournisseur_id',
+        'product_id',
         'description',
         'quantite',
         'prix_unitaire',
@@ -23,6 +24,10 @@ class LigneFactureFournisseur extends Model
     public function facture()
     {
         return $this->belongsTo(FactureFournisseur::class) ;
+    }
+    public function product()
+    {
+        return $this->belongsTo(Product::class) ;
     }
 
 }

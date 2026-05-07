@@ -10,4 +10,5 @@ use Illuminate\Database\Eloquent\Model;
 class Tenant extends BaseTenant implements TenantWithDatabase
 {
     use HasDatabase, HasDomains;
+   
 }

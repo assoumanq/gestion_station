@@ -1,3 +1,5 @@
+
+
 <div class="p-4">
     <!-- Barre de recherche et filtre par page -->
     <div class="flex flex-col md:flex-row items-center justify-between mb-4 gap-2">
@@ -22,12 +24,18 @@
     
     <!-- Tableau des utilisateurs -->
 
-
+<div class="mb-2">
+    <div class="text-sm text-gray-600">
+        Montant attendu aujourd'hui :
+        <span class="font-bold text-blue-600">
+            {{number_format($montantDuJour,2, ',',' ')}}FCFA</span>
+</div>
+</div>
     
 <div class="mb-4">
     <button wire:click="openModal"
     class="btn btn-primary">
-    Faire une remise
+    Voir Ecart
 </button>
 </div>
 
@@ -62,7 +70,14 @@
                     
                     <td> {{number_format($caisse->montant,2,',',' ')}}</td>
 
-<td  class="{{$caisse->type==='entree' ? 'text-green-600 font-bold':'text-red-600 font-bold'}}"> {{ucfirst($caisse->type)}}</td>
+<td @class([
+    'text-green-600 font-bold' => $caisse->type === 'entree',
+    'text-red-600 font-bold'   => $caisse->type === 'sortie',
+    'text-blue-600 font-bold'  => $caisse->type === 'info',
+])>
+    {{ ucfirst($caisse->type) }}
+</td>
+
 <td> {{number_format($caisse->solde,2,',',' ')}}</td>
 
                         
@@ -100,6 +115,10 @@
         <div class="mb-4">
             <label class="block text-sm font-medium">Manquant</label>
             <input type="text" class="input input-bordered w-full" wire:model="manquant" readonly>
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm font-medium">Surplus</label>
+            <input type="text" class="input input-bordered w-full" wire:model="surplus" readonly>
         </div>
 
         <div class="flex justify-end gap-2">
